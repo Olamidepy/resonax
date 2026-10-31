@@ -1,7 +1,8 @@
 """Resonax: an explainable early-warning model.
 
-L2-regularised logistic regression written from scratch in NumPy and trained by
-batch gradient descent. Each feature is standardised with statistics from the
+L2-regularised logistic regression written from scratch in NumPy. It is trained by
+Newton's method (fast and exact for a few dozen features) or by plain batch gradient
+descent; both minimise the same loss and reach the same weights. Each feature is standardised with statistics from the
 training set only, so the learned weights can be compared directly and read as
 "how strongly this sensor pushes a reading towards a warning".
 """
@@ -37,15 +38,21 @@ class Resonax:
 
     Parameters
     ----------
-    alpha : learning rate for gradient descent
+    alpha : learning rate (gradient descent only)
     l2 : L2 penalty on the weights (not on the intercept). Equivalent to
          scikit-learn's LogisticRegression with C = 1 / (n_samples * l2).
+    class_weight : None, or "balanced" to weight each class by n / (2 * n_class),
+         so the rare warning windows count as much as the normal ones in total
+         (same convention as scikit-learn).
+    solver : "newton" (default) or "gd" (batch gradient descent)
     max_iter, tol : stopping rules; training stops when every gradient is below tol
     threshold : probability above which a reading is flagged
     """
 
     alpha: float = 0.1
     l2: float = 0.05
+    class_weight: str | None = None
+    solver: str = "newton"
     max_iter: int = 100_000
     tol: float = 1e-7
     threshold: float = 0.5
@@ -77,22 +84,73 @@ class Resonax:
         Xs = self._standardise(X)
 
         n, k = Xs.shape
-        b0, w = 0.0, np.zeros(k)
+        s = self._sample_weights(y)
+        if self.solver == "newton":
+            b0, w, it = self._fit_newton(Xs, y, s)
+        elif self.solver == "gd":
+            b0, w, it = self._fit_gd(Xs, y, s)
+        else:
+            raise ValueError("solver must be 'newton' or 'gd'")
+        self.b0_, self.w_, self.n_iter_ = float(b0), w, it
+        return self
+
+
+    def _sample_weights(self, y: np.ndarray) -> np.ndarray:
+        if self.class_weight is None:
+            return np.ones_like(y)
+        if self.class_weight != "balanced":
+            raise ValueError("class_weight must be None or 'balanced'")
+        n, n_pos = len(y), y.sum()
+        if n_pos in (0, n):
+            return np.ones_like(y)
+        return np.where(y == 1, n / (2 * n_pos), n / (2 * (n - n_pos)))
+
+    def _loss(self, Xs, y, s, b0, w) -> float:
+        z = b0 + Xs @ w
+        return float(np.mean(s * (np.logaddexp(0.0, z) - y * z))) + 0.5 * self.l2 * float(w @ w)
+
+    def _gradient(self, Xs, y, s, b0, w):
+        err = s * (sigmoid(b0 + Xs @ w) - y)
+        return err.mean(), Xs.T @ err / len(y) + self.l2 * w
+
+    def _fit_gd(self, Xs, y, s):
+        b0, w = 0.0, np.zeros(Xs.shape[1])
         self.history_ = []
         for it in range(self.max_iter):
-            z = b0 + Xs @ w
-            err = sigmoid(z) - y
-            g0 = err.mean()
-            gw = Xs.T @ err / n + self.l2 * w
+            g0, gw = self._gradient(Xs, y, s, b0, w)
             if it % 20 == 0:
-                loss = log_loss_from_scores(y, z) + 0.5 * self.l2 * float(w @ w)
-                self.history_.append((it, loss))
+                self.history_.append((it, self._loss(Xs, y, s, b0, w)))
             if max(abs(g0), float(np.max(np.abs(gw)))) < self.tol:
                 break
             b0 -= self.alpha * g0
             w -= self.alpha * gw
-        self.b0_, self.w_, self.n_iter_ = float(b0), w, it
-        return self
+        return b0, w, it
+
+    def _fit_newton(self, Xs, y, s):
+        """Newton's method with backtracking: theta <- theta - H^-1 g."""
+        n, k = Xs.shape
+        Xa = np.hstack([np.ones((n, 1)), Xs])                # column 0 = intercept
+        theta = np.zeros(k + 1)
+        reg = np.full(k + 1, self.l2); reg[0] = 0.0           # intercept not penalised
+        self.history_ = []
+        loss = self._loss(Xs, y, s, theta[0], theta[1:])
+        for it in range(min(self.max_iter, 200)):
+            self.history_.append((it, loss))
+            p = sigmoid(Xa @ theta)
+            g = Xa.T @ (s * (p - y)) / n + reg * theta
+            if float(np.max(np.abs(g))) < self.tol:
+                break
+            H = (Xa * (s * p * (1 - p))[:, None]).T @ Xa / n + np.diag(reg) + 1e-10 * np.eye(k + 1)
+            step = np.linalg.solve(H, g)
+            t = 1.0
+            while t > 1e-8:
+                new = theta - t * step
+                new_loss = self._loss(Xs, y, s, new[0], new[1:])
+                if new_loss <= loss:
+                    break
+                t *= 0.5
+            theta, loss = new, new_loss
+        return float(theta[0]), theta[1:], it
 
     # -------------------------------------------------------------- prediction
     def decision_function(self, X) -> np.ndarray:
@@ -121,14 +179,15 @@ class Resonax:
         state = {
             "feature_names": self.feature_names, "mu": self.mu_.tolist(), "sigma": self.sigma_.tolist(),
             "b0": self.b0_, "w": self.w_.tolist(), "threshold": self.threshold,
-            "alpha": self.alpha, "l2": self.l2,
+            "alpha": self.alpha, "l2": self.l2, "class_weight": self.class_weight, "solver": self.solver,
         }
         Path(path).write_text(json.dumps(state, indent=2))
 
     @classmethod
     def load(cls, path: str | Path) -> "Resonax":
         s = json.loads(Path(path).read_text())
-        m = cls(alpha=s["alpha"], l2=s["l2"], threshold=s["threshold"], feature_names=s["feature_names"])
+        m = cls(alpha=s["alpha"], l2=s["l2"], class_weight=s.get("class_weight"), solver=s.get("solver", "newton"),
+                threshold=s["threshold"], feature_names=s["feature_names"])
         m.mu_, m.sigma_ = np.array(s["mu"]), np.array(s["sigma"])
         m.b0_, m.w_ = float(s["b0"]), np.array(s["w"])
         return m

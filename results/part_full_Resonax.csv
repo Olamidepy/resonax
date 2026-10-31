@@ -1,0 +1,2 @@
+sensor_set,model,precision,recall,f1,pr_auc,false_alarms_per_day,failures_in_test,failures_caught,mean_lead_hours,secs
+full,Resonax (ours),0.0,0.0,0.0,0.006731225503068132,0.0,2,0,,141.2

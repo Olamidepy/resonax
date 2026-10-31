@@ -33,7 +33,7 @@ def test_gradient_matches_numerical_gradient():
 
 def test_matches_scikit_learn_with_equivalent_penalty():
     X, y = toy()
-    m = Resonax(l2=0.05, alpha=0.1, tol=1e-9).fit(X, y)
+    m = Resonax(l2=0.05, tol=1e-9).fit(X, y)
     Xs = (X - m.mu_) / m.sigma_
     sk = LogisticRegression(C=1 / (len(y) * 0.05), tol=1e-10, max_iter=10000).fit(Xs, y)
     assert np.allclose(m.w_, sk.coef_[0], atol=1e-3)
@@ -54,3 +54,21 @@ def test_save_and_load_round_trip(tmp_path):
     m.save(path)
     m2 = Resonax.load(path)
     assert np.allclose(m.predict_proba(X), m2.predict_proba(X))
+
+
+def test_gradient_descent_and_newton_reach_the_same_weights():
+    X, y = toy()
+    gd = Resonax(solver="gd", l2=0.05, alpha=0.1, tol=1e-9).fit(X, y)
+    nt = Resonax(solver="newton", l2=0.05, tol=1e-9).fit(X, y)
+    assert np.allclose(gd.w_, nt.w_, atol=1e-5) and np.isclose(gd.b0_, nt.b0_, atol=1e-5)
+
+
+def test_balanced_class_weight_matches_scikit_learn():
+    X, y = toy()
+    keep = (y == 0) | (np.arange(len(y)) % 6 == 0)          # make positives rare
+    X, y = X[keep], y[keep]
+    m = Resonax(l2=0.05, class_weight="balanced", tol=1e-9).fit(X, y)
+    Xs = (X - m.mu_) / m.sigma_
+    sk = LogisticRegression(C=1 / (len(y) * 0.05), class_weight="balanced", tol=1e-10, max_iter=10000).fit(Xs, y)
+    assert np.allclose(m.w_, sk.coef_[0], atol=1e-3)
+    assert np.isclose(m.b0_, sk.intercept_[0], atol=1e-3)

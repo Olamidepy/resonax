@@ -1,0 +1,2 @@
+sensor_set,model,precision,recall,f1,pr_auc,false_alarms_per_day,failures_in_test,failures_caught,mean_lead_hours,secs
+full,Decision tree,0.0031496062992125984,0.4166666666666667,0.006251953735542357,0.0026306033779675843,34.84670081810536,2,2,1.5833333333333335,0.3

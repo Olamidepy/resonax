@@ -1,0 +1,2 @@
+sensor_set,model,precision,recall,f1,pr_auc,false_alarms_per_day,failures_in_test,failures_caught,mean_lead_hours,secs
+full,Majority baseline,0.0,0.0,0.0,0.0022598870056497176,0.0,2,0,,0.1

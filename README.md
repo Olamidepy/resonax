@@ -74,9 +74,10 @@ model.save("results/resonax_model.json")
 
 ## Citation
 
-If you use this code, please cite the dataset and its paper:
+If you use this code, please cite the dataset and its introductory paper:
 
-- Veloso, B., Ribeiro, R. P., Gama, J., and Pereira, P. M. (2022). The MetroPT dataset for predictive maintenance. *Scientific Data*, 9, 764.
+- Veloso, B., Gama, J., Ribeiro, R. P., and Pereira, P. M. (2023). MetroPT-3 Dataset. UCI Machine Learning Repository. https://doi.org/10.24432/C5VW3R
+- Davari, N., Veloso, B., Ribeiro, R. P., Pereira, P. M., and Gama, J. (2021). Predictive maintenance based on anomaly detection using deep learning for air production unit in the railway industry. *2021 IEEE 8th International Conference on Data Science and Advanced Analytics (DSAA)*.
 
 ## Licence
 

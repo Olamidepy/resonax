@@ -1,0 +1,6 @@
+sensor_set,model,precision,recall,f1,pr_auc,false_alarms_per_day,failures_in_test,failures_caught,mean_lead_hours,secs
+full,Decision tree,0.0031496062992125,0.4166666666666667,0.0062519537355423,0.0026306033779675,34.84670081810536,2,2,1.5833333333333337,0.3
+full,Gradient boosting,0.0,0.0,0.0,0.0040455375510104,0.3523205138007493,2,0,,21.5
+full,Majority baseline,0.0,0.0,0.0,0.0022598870056497,0.0,2,0,,0.1
+full,Random forest,0.0,0.0,0.0,0.0022021512915368,0.1651502408441012,2,0,,4.6
+full,Resonax (ours),0.0,0.0,0.0,0.0067312255030681,0.0,2,0,,141.2

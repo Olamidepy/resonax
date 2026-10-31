@@ -9,8 +9,8 @@ The dataset is **not** stored in this repository. Download it yourself:
 
 `data/raw/` and `data/processed/` are ignored by git.
 
-`failures.csv` lists the failure periods, copied from the failure-report table of the
-MetroPT paper (Veloso et al., 2022). **Check each row against the paper before running
-experiments.**
+`failures.csv` lists the four air-leak failure periods, copied from the failure table on
+the UCI dataset page (checked against it on 31 October 2026). The dataset's introductory
+paper is Davari et al. (2021), IEEE DSAA.
 
 Cite both the dataset and the paper, and quote the licence shown on the UCI page.
