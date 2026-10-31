@@ -1,0 +1,12 @@
+# MetroPT-3 failure periods.
+# VERIFY EVERY ROW against the failure-report table in:
+#   Veloso, B., Ribeiro, R. P., Gama, J., and Pereira, P. M. (2022).
+#   The MetroPT dataset for predictive maintenance. Scientific Data, 9, 764.
+#   https://arxiv.org/abs/2207.05466
+# The rows below are the four air-leak periods commonly used with MetroPT-3;
+# correct the dates and times if the paper differs before running any experiment.
+start,end,type
+2020-04-18 00:00:00,2020-04-18 23:59:00,Air leak
+2020-05-29 23:30:00,2020-05-30 06:00:00,Air leak
+2020-06-05 10:00:00,2020-06-07 14:30:00,Air leak
+2020-07-15 14:30:00,2020-07-15 19:00:00,Air leak
