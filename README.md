@@ -2,17 +2,11 @@
 
 **Explainable Early Fault Warning & Predictive Maintenance from Industrial Sensor Telemetry**
 
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![NumPy](https://img.shields.io/badge/Implementation-Pure%20NumPy-013243.svg)](src/resonax/model.py)
-[![Tests: Pytest](https://img.shields.io/badge/Tests-13%20Passed%20%7C%20100%25-brightgreen.svg)](tests/)
-[![Dataset: MetroPT-3](https://img.shields.io/badge/Benchmark-MetroPT--3%20(UCI)-orange.svg)](https://archive.ics.uci.edu/dataset/791/metropt+3+dataset)
-
 ---
 
 ## Overview
 
-Industrial equipment failures—such as air compressor leaks, bearing degradation, or pneumatic faults—cause costly downtime, safety hazards, and operational disruption. While modern predictive maintenance (PdM) often relies on complex deep learning or black-box ensemble methods, those approaches introduce two critical operational bottlenecks:
+Industrial equipment failures - such as air compressor leaks, bearing degradation, or pneumatic faults - cause costly downtime, safety hazards, and operational disruption. While modern predictive maintenance (PdM) often relies on complex deep learning or black-box ensemble methods, those approaches introduce two critical operational bottlenecks:
 
 1. **Alarm Fatigue:** Uncalibrated models frequently trigger dozens or hundreds of false alarms per day, causing technicians and control operators to ignore warnings entirely.
 2. **The "Black-Box" Problem:** An alert is useless to a maintenance technician if it cannot instantly explain *which physical sensor anomaly* caused the risk score to spike.
@@ -23,24 +17,24 @@ Industrial equipment failures—such as air compressor leaks, bearing degradatio
 
 ## Key Features
 
-- **⚡ Pure NumPy Architecture (No Black Boxes):**
+- **Pure NumPy Architecture (No Black Boxes):**
   - Self-contained $L_2$-regularised logistic regression solver.
   - Implements both **exact Newton-Raphson** with backtracking line search (instant convergence on convex loss landscapes) and **batch gradient descent**.
   - Numerically stable sigmoid and cross-entropy formulation, immune to overflow or underflow.
   - Mathematically verified against analytical finite-difference gradients and `scikit-learn` benchmarks.
-- **🔍 Instant, Native Interpretability:**
+- **Instant, Native Interpretability:**
   - Standardises inputs using training-set statistics only, mapping weights directly to physical sensor importance.
   - Native `model.explain(x)` decomposes any operational window's log-odds score into exact per-sensor additive contributions, instantly answering *"Why did this alarm trigger?"*.
-- **🛡️ Strict Anti-Leakage Methodology:**
+- **Strict Anti-Leakage Methodology:**
   - Evaluated via rigorous chronological time-series splitting: models train exclusively on historical operating periods and are tested strictly forward in time on completely unobserved future operational cycles.
   - `MedianImputer` fits only on historical training distributions, ensuring zero future information leaks into test evaluations.
-- **⏱️ Operational False-Alarm Budget Calibration:**
+- **Operational False-Alarm Budget Calibration:**
   - Rather than relying on arbitrary 0.5 decision thresholds or peeking at test sets, Resonax calibrates thresholds from a user-defined operational false-alarm budget (e.g., $\le 1.0$ false alarm per day) on historical validation periods.
-- **📉 Sensor Economy (RQ2):**
+- **Sensor Economy (RQ2):**
   - Benchmarked under an ultra-low-cost sensor suite (oil temperature, motor current, and one pressure tap) to prove the viability of low-cost IoT retrofit deployments.
-- **🧪 Robustness to Messy Industrial Telemetry (RQ3):**
+- **Robustness to Messy Industrial Telemetry (RQ3):**
   - Rigorously tested under controlled, simulated real-world telemetry defects: missing values, unit strings formatted as text (e.g. `"64.2 C"`), and duplicate timestamp logs, paired with an automated data sanitisation pipeline (`clean_raw`).
-- **💾 Zero-Dependency Model Serialization:**
+- **Zero-Dependency Model Serialization:**
   - Export and import trained models directly to lightweight, transparent JSON schemas (`model.save()` / `model.load()`).
 
 ---
@@ -82,7 +76,7 @@ Resonax is evaluated on real telemetry from the **MetroPT-3 dataset** (UCI Machi
 
 ### 1. Active Failure Detection (Detection During Leak)
 
-Trained on early failures (Failures 1–2; Feb–May 2020) and tested forward on completely unseen operational failures (Failures 3–4; June–July 2020) across 91 test days:
+Trained on early failures (Failures 1-2; Feb-May 2020) and tested forward on completely unseen operational failures (Failures 3-4; June-July 2020) across 91 test days:
 
 | Sensor Configuration | Model | PR-AUC | Leak Windows Flagged | False Alarms / Day | Detection Delay (F3, F4) |
 | :--- | :--- | :---: | :---: | :---: | :---: |
@@ -104,13 +98,13 @@ Under a strict operational budget of $\le 1.0$ false alarm per day calibrated ex
 | Horizon | Sensor Suite | Model | Calibrated Threshold | Precision | Recall | False Alarms / Day | Failures Caught | Mean Lead Time |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **2 Hours** | Full | **Resonax (Ours)** | 0.959 | **0.012** | **0.042** | **0.89** | 1 / 2 | 0.17 h |
-| 2 Hours | Full | Decision Tree | $10^{-12}$ | 0.003 | 0.417 | 34.85 ⚠️ | 2 / 2 | 1.58 h |
-| 2 Hours | Full | Random Forest | 0.208 | 0.000 | 0.000 | 0.53 | 0 / 2 | — |
-| 2 Hours | Full | Gradient Boosting | $7.8 \times 10^{-4}$ | 0.003 | 0.875 | 90.72 ⚠️ | 2 / 2 | 2.00 h |
+| 2 Hours | Full | Decision Tree | $10^{-12}$ | 0.003 | 0.417 | 34.85 | 2 / 2 | 1.58 h |
+| 2 Hours | Full | Random Forest | 0.208 | 0.000 | 0.000 | 0.53 | 0 / 2 | - |
+| 2 Hours | Full | Gradient Boosting | $7.8 \times 10^{-4}$ | 0.003 | 0.875 | 90.72 | 2 / 2 | 2.00 h |
 | **6 Hours** | Full | **Resonax (Ours)** | 0.967 | **0.010** | **0.014** | **1.13** | 1 / 2 | 0.17 h |
-| 6 Hours | Full | Gradient Boosting | $2.0 \times 10^{-4}$ | 0.007 | 1.000 | 116.13 ⚠️ | 2 / 2 | 6.00 h |
+| 6 Hours | Full | Gradient Boosting | $2.0 \times 10^{-4}$ | 0.007 | 1.000 | 116.13 | 2 / 2 | 6.00 h |
 | **12 Hours** | Full | **Resonax (Ours)** | 0.971 | **0.010** | **0.007** | **1.15** | 1 / 2 | 0.17 h |
-| 12 Hours | Full | Gradient Boosting | $1.3 \times 10^{-3}$ | 0.014 | 1.000 | 114.69 ⚠️ | 2 / 2 | 12.00 h |
+| 12 Hours | Full | Gradient Boosting | $1.3 \times 10^{-3}$ | 0.014 | 1.000 | 114.69 | 2 / 2 | 12.00 h |
 
 **Key Finding:** Standard tree-based models achieve high nominal recall only by lowering thresholds until they trigger **34 to 116 false alarms every single day**, rendering them unviable in production. Resonax is the only model that reliably respects the operator's false-alarm budget while providing transparent root-cause diagnostics.
 
@@ -308,7 +302,7 @@ resonax/
 
 1. **RQ1: Accuracy & Interpretability Gap**
    *Does an explainable linear model sacrifice early warning capability compared to non-linear ensemble models on real industrial telemetry?*
-   - Under bounded false-alarm rates, complex non-linear models degrade rapidly under severe class imbalance, requiring thresholds as low as $10^{-12}$ and triggering 30–116 false alarms/day. Resonax provides comparable lead times while adhering strictly to operational budgets.
+   - Under bounded false-alarm rates, complex non-linear models degrade rapidly under severe class imbalance, requiring thresholds as low as $10^{-12}$ and triggering 30-116 false alarms/day. Resonax provides comparable lead times while adhering strictly to operational budgets.
 2. **RQ2: Sensor Economy**
    *Can reliable early warning be sustained using only low-cost, readily retrofitted sensors (temperature, current, and a single pressure tap)?*
    - Active failure detection with Resonax on cheap sensors successfully flags 99% of leak windows and detects both unobserved test failures with zero minute delay.
@@ -347,4 +341,4 @@ If you utilize this codebase or benchmark methodology in your research, please c
 
 ## License
 
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for complete details.
+This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for complete details.
