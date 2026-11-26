@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root, .dark {
+    --background: 0 0% 3%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 98%;
+    --primary: 355 82% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 11%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 11%;
+    --muted-foreground: 0 0% 62%;
+    --accent: 0 0% 13%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 355 82% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 60% 45%;
+    --border: 0 0% 14%;
+    --input: 0 0% 16%;
+    --ring: 355 82% 50%;
+    --radius: 0.9rem;
+  }
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-background text-foreground font-sans antialiased; }
+  h1, h2, h3, h4 { @apply font-heading tracking-tight; }
+  ::selection { background: hsl(var(--primary) / 0.35); }
+}
+
+@layer utilities {
+  .bg-grid {
+    background-image: linear-gradient(hsl(0 0% 100% / 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(0 0% 100% / 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .glow-card { box-shadow: 0 0 0 1px hsl(var(--primary) / 0.18), 0 20px 60px -20px hsl(var(--primary) / 0.35); }
+  .text-gradient { @apply bg-gradient-to-b from-white to-white/60 bg-clip-text text-transparent; }
+}
