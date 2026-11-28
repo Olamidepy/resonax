@@ -78,3 +78,15 @@ const fmt = (opts: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-GB
 export const fmtDate = (ts: number) => fmt({ day: "2-digit", month: "short", year: "numeric" }).format(ts * 1000);
 export const fmtTime = (ts: number) => fmt({ hour: "2-digit", minute: "2-digit", hour12: false }).format(ts * 1000);
 export const fmtShort = (ts: number) => fmt({ day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }).format(ts * 1000);
+
+/**
+ * The paper. When it is published, paste its link into `url` (e.g. arXiv, ResearchGate or the journal page)
+ * and the "Read the paper" buttons go live everywhere on the site.
+ */
+export const PAPER = {
+  url: "",
+  title: "Resonax: Explainable Air-Leak Detection from Low-Cost Sensors on Real Metro Compressor Data",
+  authors: "Opeoluwa M. O.",
+  status: "In preparation",
+  year: 2026,
+};

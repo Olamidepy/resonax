@@ -26,11 +26,11 @@ export function Results({ results }: { results: ResultRow[] }) {
   const chart = rows.filter((r) => r.name !== "Majority baseline").map((r) => ({ name: SHORT[r.name], caught: r.caught, ours: r.name.includes("ours") }));
 
   return (
-    <section id="results" className="relative py-24">
+    <section id="results" className="relative border-t border-white/5 py-32">
       <div className="container">
         <motion.div {...fadeUp} className="mx-auto max-w-3xl text-center">
           <div className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Results</div>
-          <h2 className="mt-3 text-4xl font-bold md:text-5xl">
+          <h2 className="mt-3 text-4xl font-semibold md:text-5xl md:leading-[1.12]">
             Tested on <span className="text-primary">every</span> leak
           </h2>
           <p className="mt-4 text-muted-foreground">
@@ -47,9 +47,9 @@ export function Results({ results }: { results: ResultRow[] }) {
           </div>
         </motion.div>
 
-        <div className="mt-10 grid gap-4 lg:grid-cols-3">
+        <div className="mt-14 grid gap-6 lg:grid-cols-3">
           <motion.div {...fadeUp} className="lg:col-span-2">
-            <Card className="p-2 md:p-4">
+            <Card className="p-3 md:p-6">
               <Table>
                 <TableHeader>
                   <TableRow className="hover:bg-transparent">
@@ -86,7 +86,7 @@ export function Results({ results }: { results: ResultRow[] }) {
                             </TableCell>
                           );
                         })}
-                        <TableCell className={cn("text-center font-heading text-base font-bold", ours && "text-primary")}>
+                        <TableCell className={cn("text-center font-heading text-base font-semibold", ours && "text-primary")}>
                           {r.caught}/{r.n}
                         </TableCell>
                         <TableCell className="text-right tabular-nums">{r.prauc.toFixed(2)}</TableCell>
@@ -102,9 +102,9 @@ export function Results({ results }: { results: ResultRow[] }) {
             </Card>
           </motion.div>
           <motion.div {...fadeUp}>
-            <Card className="h-full bg-primary p-6 text-primary-foreground">
+            <Card className="h-full border-primary bg-primary p-8 text-primary-foreground">
               <div className="text-xs font-semibold uppercase tracking-[0.18em] text-white/80">Leaks caught out of 4</div>
-              <div className="mt-2 font-heading text-2xl font-bold leading-tight">
+              <div className="mt-2 font-heading text-2xl font-semibold leading-tight">
                 {set === "cheap" ? "Only Resonax caught all four with cheap sensors" : "With all sensors, the top models tie at 3 of 4"}
               </div>
               <div className="mt-6 h-56">

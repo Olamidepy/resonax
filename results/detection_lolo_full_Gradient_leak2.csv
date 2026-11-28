@@ -1,0 +1,2 @@
+sensor_set,test_leak,model,pr_auc,chance,caught,minutes_to_detect,leak_windows_flagged,false_alarm_windows_per_day,secs
+full,05 Jun,Gradient boosting,0.9733796335852687,0.3106796116504854,True,0.0,0.003472222222222222,0.12213740458015267,42.1

@@ -12,26 +12,25 @@ const steps = [
 
 export function HowItWorks() {
   return (
-    <section id="how" className="relative py-24">
+    <section id="how" className="relative border-t border-white/5 py-32">
       <div className="container">
         <motion.div {...fadeUp} className="max-w-2xl">
           <div className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">How it works</div>
-          <h2 className="mt-3 text-4xl font-bold md:text-5xl">
+          <h2 className="mt-3 text-4xl font-semibold md:text-5xl md:leading-[1.12]">
             From raw signal to <span className="text-primary">reasoned alarm</span>
           </h2>
         </motion.div>
-        <div className="relative mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          <div className="pointer-events-none absolute left-0 right-0 top-[52px] hidden h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent lg:block" />
-          {steps.map((s, i) => (
+        <div className="relative mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+                    {steps.map((s, i) => (
             <motion.div key={s.title} {...stagger(i)}>
-              <Card className="group relative h-full p-6 transition-colors hover:border-primary/40">
+              <Card className="group relative h-full p-8 transition-colors hover:border-primary/40">
                 <div className="flex items-center justify-between">
-                  <div className="grid h-12 w-12 place-items-center rounded-xl border border-primary/30 bg-black text-red-400 shadow-[0_0_30px_-8px_hsl(var(--primary))] transition-transform group-hover:scale-105">
+                  <div className="grid h-12 w-12 place-items-center rounded-xl border border-white/10 bg-white/[0.03] text-red-400 transition-transform group-hover:scale-105">
                     <s.icon size={22} />
                   </div>
-                  <span className="font-heading text-4xl font-extrabold text-white/[0.06]">0{i + 1}</span>
+                  <span className="font-heading text-4xl font-semibold text-white/[0.06]">0{i + 1}</span>
                 </div>
-                <h3 className="mt-6 text-xl font-semibold">{s.title}</h3>
+                <h3 className="mt-8 text-xl font-semibold">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
               </Card>
             </motion.div>

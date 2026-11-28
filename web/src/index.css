@@ -27,16 +27,10 @@
   * { @apply border-border; }
   html { scroll-behavior: smooth; }
   body { @apply bg-background text-foreground font-sans antialiased; }
-  h1, h2, h3, h4 { @apply font-heading tracking-tight; }
+  h1, h2, h3, h4 { @apply font-heading; letter-spacing: -0.025em; }
   ::selection { background: hsl(var(--primary) / 0.35); }
 }
 
 @layer utilities {
-  .bg-grid {
-    background-image: linear-gradient(hsl(0 0% 100% / 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(0 0% 100% / 0.035) 1px, transparent 1px);
-    background-size: 56px 56px;
-  }
-  .glow-card { box-shadow: 0 0 0 1px hsl(var(--primary) / 0.18), 0 20px 60px -20px hsl(var(--primary) / 0.35); }
-  .text-gradient { @apply bg-gradient-to-b from-white to-white/60 bg-clip-text text-transparent; }
+  
 }

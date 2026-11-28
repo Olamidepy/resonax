@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-import { ArrowRight, MessageSquareText, TriangleAlert } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -23,11 +22,11 @@ export function Explain({ data }: { data: ReplayData | null }) {
   }
 
   return (
-    <section id="explain" className="relative py-24">
-      <div className="container grid items-center gap-12 lg:grid-cols-2">
+    <section id="explain" className="relative border-t border-white/5 py-32">
+      <div className="container grid items-center gap-16 lg:grid-cols-2">
         <motion.div {...fadeUp}>
           <div className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Explainable by design</div>
-          <h2 className="mt-3 text-4xl font-bold leading-tight md:text-5xl">
+          <h2 className="mt-3 text-4xl font-semibold leading-[1.15] md:text-5xl md:leading-[1.12]">
             Every alarm comes
             <br />
             with a <span className="text-primary">reason</span>
@@ -37,14 +36,14 @@ export function Explain({ data }: { data: ReplayData | null }) {
             show which parts of the sum pushed an alarm over the line. A technician sees not just <i>that</i> something is wrong, but{" "}
             <i>where to look</i>.
           </p>
-          <div className="mt-7 grid max-w-xl grid-cols-2 gap-3 text-sm">
+          <div className="mt-10 grid max-w-xl grid-cols-2 gap-4 text-sm">
             {[
               ["Same weights as scikit-learn", "checked in the test suite"],
               ["16 numbers in total", "with the 3 cheap sensors"],
               ["No black box", "every weight is readable"],
               ["Trains in seconds", "Newton's method"],
             ].map(([a, b], i) => (
-              <motion.div key={a} {...stagger(i)} className="rounded-xl border border-white/5 bg-white/[0.02] p-3">
+              <motion.div key={a} {...stagger(i)} className="rounded-xl border border-white/5 bg-white/[0.02] p-4">
                 <div className="font-medium">{a}</div>
                 <div className="text-xs text-muted-foreground">{b}</div>
               </motion.div>
@@ -52,30 +51,29 @@ export function Explain({ data }: { data: ReplayData | null }) {
           </div>
           <Button variant="outline" className="mt-8" asChild>
             <a href="#how">
-              How it decides <ArrowRight />
+              How it decides
             </a>
           </Button>
         </motion.div>
 
-        <motion.div {...fadeUp} className="space-y-4">
+        <motion.div {...fadeUp} className="space-y-6">
           {example && (
-            <Card className="glow-card border-primary/30 p-5">
+            <Card className="border-primary/30 p-7">
               <div className="flex items-center justify-between">
-                <Badge variant="red"><TriangleAlert /> Alarm</Badge>
+                <Badge variant="red">Alarm</Badge>
                 <span className="text-xs text-muted-foreground">{fmtShort(example.ts)} · 3 cheap sensors</span>
               </div>
-              <div className="mt-4 font-heading text-4xl font-bold text-primary">{Math.round(example.p * 100)}%</div>
+              <div className="mt-4 font-heading text-4xl font-semibold text-primary">{Math.round(example.p * 100)}%</div>
               <div className="text-sm text-muted-foreground">leak probability, the first block of the 5 June leak</div>
-              <div className="mt-4 flex items-start gap-2 rounded-lg bg-white/[0.03] p-3 text-sm">
-                <MessageSquareText size={16} className="mt-0.5 shrink-0 text-red-400" />
+              <div className="mt-4 rounded-lg bg-white/[0.03] p-3 text-sm">
                 <span><span className="text-muted-foreground">Because of: </span>{example.reason}</span>
               </div>
             </Card>
           )}
-          <Card className="p-5">
+          <Card className="p-7">
             <div className="font-heading text-sm font-semibold">What the cheap-sensor model learned</div>
             <div className="text-xs text-muted-foreground">Largest weights. Red pushes towards "leak", grey away from it.</div>
-            <div className="mt-4 space-y-2.5">
+            <div className="mt-6 space-y-3.5">
               {weights.map(([name, w], i) => (
                 <div key={name} className="grid grid-cols-[1fr_1.2fr] items-center gap-3 text-xs">
                   <span className="truncate text-muted-foreground">{name}</span>

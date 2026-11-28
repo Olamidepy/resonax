@@ -1,0 +1,9 @@
+sensor_set,test_leak,model,pr_auc,chance,caught,minutes_to_detect,leak_windows_flagged,false_alarm_windows_per_day,secs
+full,18 Apr,Random forest,0.9755649713925068,0.15254237288135594,True,840.0,0.006944444444444444,0.0,6.2
+full,29 May,Random forest,0.9714739401858304,0.04645760743321719,True,10.0,0.925,0.0,7.4
+full,05 Jun,Random forest,0.9203046660268837,0.3106796116504854,False,,0.0,0.0,6.7
+full,15 Jul,Random forest,0.1252929583466496,0.03758389261744966,False,,0.0,0.0,6.5
+cheap,18 Apr,Random forest,0.8760901527495746,0.15254237288135594,False,,0.0,0.0,4.6
+cheap,29 May,Random forest,0.9733205310949213,0.04645760743321719,True,20.0,0.45,0.0,5.4
+cheap,05 Jun,Random forest,0.934465785077796,0.3106796116504854,False,,0.0,0.0,4.2
+cheap,15 Jul,Random forest,0.21404898604536157,0.03758389261744966,False,,0.0,0.0,5.2

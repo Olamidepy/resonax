@@ -7,8 +7,8 @@ export default {
     container: { center: true, padding: "1.25rem", screens: { "2xl": "1240px" } },
     extend: {
       fontFamily: {
-        heading: ['"Inter"', "system-ui", "sans-serif"],
-        sans: ['"Poppins"', "system-ui", "sans-serif"],
+        heading: ['"Archivo"', "system-ui", "sans-serif"],
+        sans: ['"Inter"', "system-ui", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
